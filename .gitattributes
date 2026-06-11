@@ -1,0 +1,16 @@
+# Normalisér linjeskift: konsistent i repoet, korrekt i arbejdskopien.
+* text=auto
+
+*.html  text
+*.css   text
+*.js    text
+*.md    text
+
+# Binære filer (rør ikke linjeskift)
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.svg   text
+*.webp  binary
+*.ico   binary

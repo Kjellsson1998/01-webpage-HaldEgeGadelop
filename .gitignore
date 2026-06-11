@@ -1,0 +1,18 @@
+# OS-genererede filer
+.DS_Store
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Editor- og IDE-filer
+.vscode/
+.idea/
+*.swp
+*~
+
+# Logfiler
+*.log
+
+# Afhængigheder (hvis der senere tilføjes et byggetrin)
+node_modules/
