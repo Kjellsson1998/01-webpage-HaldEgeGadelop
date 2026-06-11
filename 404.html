@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>404 — siden er løbet væk · Hald Ege Gadeløb</title>
+  <meta name="robots" content="noindex" />
+
+  <!-- Skrifter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400..800&family=Nunito+Sans:opsz,wght@6..12,300..900&family=Spline+Sans+Mono:wght@300..700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind v4 i browseren — ingen build nødvendig -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <style type="text/tailwindcss">
+    /* Samme design tokens som index.html — se HaldEge_Gadeloeb_Styleguide_v0_1.html */
+    @theme {
+      --spacing: 4px;
+
+      --font-display: "Baloo 2", "Trebuchet MS", system-ui, sans-serif;
+      --font-body: "Nunito Sans", "Segoe UI", system-ui, sans-serif;
+      --font-mono: "Spline Sans Mono", "Consolas", monospace;
+
+      /* Eg — egekronerne, primær brandfarve */
+      --color-Eg-50:#ecfaef; --color-Eg-100:#dcf3e0; --color-Eg-200:#bde5c4;
+      --color-Eg-300:#9ad3a4; --color-Eg-400:#77bc82; --color-Eg-500:#58a263;
+      --color-Eg-600:#408649; --color-Eg-700:#2d6a34; --color-Eg-800:#224f25;
+      --color-Eg-900:#183619; --color-Eg-950:#0f220e;
+
+      /* Lyng — Dollerup Bakker, festlig accent */
+      --color-Lyng-50:#fff2f8; --color-Lyng-100:#fce4f1; --color-Lyng-200:#f4cce2;
+      --color-Lyng-300:#e6afd0; --color-Lyng-400:#d392bb; --color-Lyng-500:#b975a2;
+      --color-Lyng-600:#9b5c87; --color-Lyng-700:#7c456b; --color-Lyng-800:#5d3350;
+      --color-Lyng-900:#3f2337; --color-Lyng-950:#291523;
+
+      /* Soe — Hald Sø */
+      --color-Soe-300:#a2c8e6; --color-Soe-400:#80afd4;
+
+      /* Signal — logoets røde, RESERVERET til CTA */
+      --color-Signal-600:#e40115; --color-Signal-700:#ad010d; --color-Signal-800:#840006;
+
+      /* Grus — varm neutral */
+      --color-Grus-50:#f7f5f3; --color-Grus-100:#efebe7; --color-Grus-200:#ded8d1;
+      --color-Grus-300:#c9c1b7; --color-Grus-500:#978d80; --color-Grus-900:#312d28;
+
+      --ease-out: cubic-bezier(0.2, 0.8, 0.3, 1);
+      --shadow-lift: 0 2px 4px rgba(31,28,25,.08), 0 10px 24px rgba(31,28,25,.12);
+    }
+
+    @layer base {
+      body {
+        font-family: var(--font-body);
+        color: var(--color-Grus-900);
+        -webkit-font-smoothing: antialiased;
+      }
+      h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; }
+      :focus-visible {
+        outline: 3px solid var(--color-Soe-400);
+        outline-offset: 2px;
+        border-radius: 4px;
+      }
+    }
+
+    @layer components {
+      .btn {
+        font-family: var(--font-display);
+        font-weight: 700;
+        border-radius: 999px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        padding: 12px 28px;
+        transition: all 120ms var(--ease-out);
+        cursor: pointer;
+        text-decoration: none;
+      }
+      .btn:active { transform: scale(0.97); }
+
+      .btn-primary {
+        background: var(--color-Signal-600);
+        color: #fff;
+        box-shadow: 0 3px 0 var(--color-Signal-800);
+      }
+      .btn-primary:hover {
+        background: var(--color-Signal-700);
+        transform: translateY(-1px);
+        box-shadow: 0 4px 0 var(--color-Signal-800);
+      }
+      .btn-primary:active { transform: scale(0.97) translateY(0); }
+
+      .btn-outline-light {
+        border: 2px solid rgba(255,255,255,.55);
+        color: #fff;
+        background: transparent;
+      }
+      .btn-outline-light:hover { background: rgba(255,255,255,.12); }
+
+      .bib {
+        background: #fff;
+        border-radius: 16px;
+        border: 1px solid var(--color-Grus-200);
+        box-shadow: var(--shadow-lift);
+        position: relative;
+        overflow: hidden;
+      }
+      .bib::before {
+        content: "";
+        position: absolute;
+        inset: 0 0 auto 0;
+        height: 10px;
+        background: linear-gradient(90deg,
+          var(--color-Eg-500) 0 33.4%,
+          var(--color-Lyng-400) 33.4% 66.7%,
+          var(--color-Soe-400) 66.7% 100%);
+      }
+      .bib-hole {
+        width: 14px; height: 14px;
+        border-radius: 999px;
+        background: var(--color-Grus-100);
+        border: 2px solid var(--color-Grus-300);
+        box-shadow: inset 0 1px 2px rgba(31,28,25,.18);
+      }
+
+      .eyebrow {
+        font-family: var(--font-mono);
+        font-size: 12px;
+        font-weight: 500;
+        text-transform: uppercase;
+        letter-spacing: 0.18em;
+      }
+    }
+  </style>
+
+  <!-- Favicon: løberen med armene i vejret -->
+  <link rel="icon" type="image/svg+xml"
+        href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="%239ad3a4"/><g fill="%232d6a34"><circle cx="32" cy="15" r="6"/><path d="M29 22h6l3 16-4 14h-4l2-13h-2l-5 13h-4l5-15z"/><path d="M28 24l-9-7 2.5-3 9 7zM36 24l9-7-2.5-3-9 7z"/></g></svg>' />
+</head>
+
+<body class="min-h-[100svh] flex items-center bg-gradient-to-br from-Eg-700 via-Eg-800 to-Eg-900 overflow-hidden">
+
+  <!-- Kridtstreg langs bunden -->
+  <div class="absolute bottom-0 left-0 right-0 h-[6px] opacity-60" aria-hidden="true"
+       style="background: repeating-linear-gradient(90deg, #fff 0 36px, transparent 36px 60px)"></div>
+
+  <main class="max-w-[1080px] mx-auto px-6 py-16 w-full">
+    <div class="grid md:grid-cols-[1.2fr_1fr] gap-12 md:gap-10 items-center">
+
+      <div class="text-center md:text-left">
+        <p class="eyebrow text-Eg-200 mb-5">Fejl 404 · Siden blev ikke fundet</p>
+        <h1 class="text-5xl sm:text-6xl md:text-7xl font-extrabold text-white tracking-tight mb-5">
+          Den side er<br />løbet væk
+        </h1>
+        <p class="text-lg md:text-xl text-Eg-100 font-semibold max-w-[44ch] mx-auto md:mx-0 mb-10">
+          Vi kunne ikke finde den side, du ledte efter — måske tog den en omgang for meget.
+          Lad os få dig tilbage til startlinjen.
+        </p>
+
+        <div class="flex flex-wrap justify-center md:justify-start gap-4">
+          <a href="/" class="btn btn-primary text-lg">Tilbage til forsiden</a>
+          <a href="/#ruten" class="btn btn-outline-light">Se ruten</a>
+        </div>
+      </div>
+
+      <!-- Startnummeret med 404 -->
+      <div class="flex flex-col items-center gap-4">
+        <div class="bib w-full max-w-[330px] -rotate-2 hover:rotate-0 transition-transform duration-200">
+          <div class="flex justify-between px-5 pt-6">
+            <span class="bib-hole"></span>
+            <span class="bib-hole"></span>
+          </div>
+          <div class="px-7 pb-7 pt-2 text-center">
+            <p class="eyebrow text-Grus-500">Hald Ege Gadeløb</p>
+            <p class="font-mono font-bold text-Grus-900 tabular-nums leading-none my-3" style="font-size:5.5rem">404</p>
+            <p class="font-display font-bold text-xl text-Eg-900">Ukendt deltager</p>
+            <p class="eyebrow text-Grus-500 mt-2">Side ikke fundet</p>
+          </div>
+        </div>
+        <p class="text-Eg-200 text-sm font-semibold text-center max-w-[36ch]">
+          Det rigtige startnummer venter på forsiden — vi ses tirsdag 1. september 2026.
+        </p>
+      </div>
+
+    </div>
+  </main>
+</body>
+</html>

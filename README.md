@@ -38,6 +38,7 @@ python -m http.server 8000
 ```
 .
 ├── index.html      # hele websiden
+├── 404.html        # fejlside (GitHub Pages viser den automatisk)
 ├── Image/          # sponsorlogoer m.m. (tilføj billeder her)
 ├── README.md
 └── .gitignore
