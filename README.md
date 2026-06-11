@@ -37,7 +37,8 @@ python -m http.server 8000
 
 ```
 .
-├── index.html      # hele websiden
+├── index.html      # forsiden
+├── resultater.html # tider & resultater (udfyldes efter løbet)
 ├── 404.html        # fejlside (GitHub Pages viser den automatisk)
 ├── Image/          # sponsorlogoer m.m. (tilføj billeder her)
 ├── README.md
