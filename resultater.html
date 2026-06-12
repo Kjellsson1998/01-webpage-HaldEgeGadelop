@@ -120,6 +120,73 @@
         text-transform: uppercase;
         letter-spacing: 0.18em;
       }
+
+      /* Segmenteret kontrol — bruges til år- og kategorivalg */
+      .seg-group {
+        display: inline-flex;
+        flex-wrap: wrap;
+        gap: 4px;
+        padding: 4px;
+        border-radius: 999px;
+        background: var(--color-Grus-100);
+        border: 1px solid var(--color-Grus-200);
+      }
+      .seg {
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: 14px;
+        line-height: 1;
+        padding: 9px 18px;
+        border-radius: 999px;
+        border: none;
+        background: transparent;
+        color: var(--color-Grus-600);
+        cursor: pointer;
+        white-space: nowrap;
+        transition: all 120ms var(--ease-out);
+      }
+      .seg:hover { color: var(--color-Eg-800); }
+      .seg[aria-selected="true"] {
+        background: #fff;
+        color: var(--color-Eg-800);
+        box-shadow: var(--shadow-card);
+      }
+
+      /* Lille klasse-mærkat ved navnet */
+      .badge {
+        display: inline-block;
+        font-family: var(--font-mono);
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 0.04em;
+        padding: 2px 8px;
+        border-radius: 999px;
+        background: var(--color-Soe-100);
+        color: var(--color-Soe-700);
+        white-space: nowrap;
+        vertical-align: middle;
+      }
+
+      /* Sorterbare kolonneoverskrifter */
+      .th-sort {
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: 13px;
+        color: var(--color-Eg-900);
+        background: transparent;
+        border: none;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 0;
+      }
+      .th-sort .caret { opacity: 0; transition: opacity 120ms var(--ease-out); }
+      .th-sort[aria-sort="ascending"] .caret,
+      .th-sort[aria-sort="descending"] .caret { opacity: 1; }
+      .th-sort[aria-sort="descending"] .caret { transform: rotate(180deg); }
+
+      .row-hover:hover { background: color-mix(in srgb, var(--color-Eg-50) 70%, #fff); }
     }
   </style>
 
@@ -187,71 +254,24 @@
     </div>
   </header>
 
-  <!-- ============ KOMMER EFTER LØBET ============ -->
-  <main class="py-16 md:py-20 px-6">
-    <div class="max-w-[680px] mx-auto">
+  <!-- ============ RESULTATER ============ -->
+  <main class="py-12 md:py-16 px-4 sm:px-6">
+    <div class="max-w-[920px] mx-auto">
 
-      <div class="card p-8 md:p-12 text-center">
-        <span class="inline-flex w-16 h-16 rounded-full bg-Eg-100 items-center justify-center mb-6" aria-hidden="true">
-          <svg class="w-8 h-8" fill="none" stroke="#2d6a34" stroke-width="2" viewBox="0 0 24 24">
-            <circle cx="12" cy="13" r="8" />
-            <path stroke-linecap="round" d="M12 9v4l2.5 2.5M9 2h6" />
-          </svg>
-        </span>
+      <!-- Årvælger -->
+      <div id="yearTabs" class="flex justify-center mb-8" role="tablist" aria-label="Vælg årgang"></div>
 
-        <p class="eyebrow text-Eg-600 mb-3">Endnu ikke afholdt</p>
-        <h2 class="text-2xl md:text-3xl font-bold text-Eg-900 mb-4">
-          Resultaterne kommer efter løbet
-        </h2>
-        <p class="text-Grus-700 text-lg max-w-[44ch] mx-auto mb-2">
-          Tider og placeringer offentliggøres her, så snart løbet er afviklet
-          <strong class="text-Eg-900">tirsdag den 1. september 2026</strong>.
-        </p>
-        <p class="text-Grus-600 mb-8">
-          Kig forbi igen om aftenen — og husk, at dit startnummer også er dit lod
-          i præmielodtrækningen.
-        </p>
+      <!-- Indhold bygges af scriptet ud fra data-filerne -->
+      <div id="resultsRoot" aria-live="polite"></div>
 
-        <div class="flex flex-wrap justify-center gap-4">
-          <a href="index.html#tilmelding" class="btn btn-primary">Sådan tilmelder du dig</a>
-          <a href="https://www.facebook.com/haldege.dk" target="_blank" rel="noopener" class="btn btn-outline">Følg løbet på Facebook</a>
+      <noscript>
+        <div class="card p-8 text-center mt-6">
+          <p class="text-Grus-700">
+            Resultatlisten kræver JavaScript for at kunne søges og sorteres.
+            Slå JavaScript til for at se tiderne.
+          </p>
         </div>
-      </div>
-
-      <!-- Sådan kommer tabellen til at se ud (forhåndsvisning) -->
-      <p class="eyebrow text-Grus-500 text-center mt-12 mb-4">Sådan kommer resultaterne til at se ud</p>
-      <div class="card overflow-hidden">
-        <table class="w-full text-left border-collapse">
-          <thead>
-            <tr class="bg-Eg-50 text-Eg-900">
-              <th class="font-display font-bold text-sm px-5 py-3">Plads</th>
-              <th class="font-display font-bold text-sm px-5 py-3">Startnr.</th>
-              <th class="font-display font-bold text-sm px-5 py-3">Navn</th>
-              <th class="font-display font-bold text-sm px-5 py-3 text-right">Tid</th>
-            </tr>
-          </thead>
-          <tbody class="text-Grus-400">
-            <tr class="border-t border-Grus-200">
-              <td class="font-mono tabular-nums px-5 py-3">1</td>
-              <td class="font-mono tabular-nums px-5 py-3">—</td>
-              <td class="px-5 py-3">Offentliggøres efter løbet</td>
-              <td class="font-mono tabular-nums px-5 py-3 text-right">—:—:—</td>
-            </tr>
-            <tr class="border-t border-Grus-200">
-              <td class="font-mono tabular-nums px-5 py-3">2</td>
-              <td class="font-mono tabular-nums px-5 py-3">—</td>
-              <td class="px-5 py-3">Offentliggøres efter løbet</td>
-              <td class="font-mono tabular-nums px-5 py-3 text-right">—:—:—</td>
-            </tr>
-            <tr class="border-t border-Grus-200">
-              <td class="font-mono tabular-nums px-5 py-3">3</td>
-              <td class="font-mono tabular-nums px-5 py-3">—</td>
-              <td class="px-5 py-3">Offentliggøres efter løbet</td>
-              <td class="font-mono tabular-nums px-5 py-3 text-right">—:—:—</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+      </noscript>
 
     </div>
   </main>
@@ -285,6 +305,12 @@
   </footer>
 
   <!-- ============ SCRIPTS ============ -->
+
+  <!-- Resultatdata: én fil pr. årgang. Tilføj et nyt år ved at lave en
+       ny fil (fx resultater-2027.js) og indsætte en <script>-linje her. -->
+  <script src="resultater-2024.js"></script>
+  <script src="resultater-2026.js"></script>
+
   <script>
     // Mobilmenu
     const menuBtn = document.getElementById("menuBtn");
@@ -299,6 +325,328 @@
         menuBtn.setAttribute("aria-expanded", "false");
       })
     );
+  </script>
+
+  <!-- ============ RESULTATLISTE: søgning, sortering, podie ============ -->
+  <script>
+  (function () {
+    const DATA = window.HEGResults || {};
+    const years = Object.keys(DATA).sort((a, b) => Number(b) - Number(a));
+    const yearTabs = document.getElementById("yearTabs");
+    const root = document.getElementById("resultsRoot");
+
+    if (!years.length) {
+      root.innerHTML = '<div class="card p-8 text-center"><p class="text-Grus-700">Ingen resultatdata fundet.</p></div>';
+      return;
+    }
+
+    // ---- Hjælpere -------------------------------------------------------
+    function esc(s) {
+      return (s == null ? "" : String(s)).replace(/[&<>"']/g, c =>
+        ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+    // Foldning: gør søgning ufølsom for store/små bogstaver og æ/ø/å/accenter
+    function fold(s) {
+      return (s == null ? "" : String(s)).toLowerCase()
+        .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+        .replace(/ø/g, "o").replace(/æ/g, "ae").replace(/å/g, "a");
+    }
+    function secondsOf(row) {
+      if (typeof row.seconds === "number") return row.seconds;
+      const p = String(row.time || "").split(":").map(Number);
+      if (p.some(isNaN) || !p.length) return Infinity;
+      return p.reduce((acc, n) => acc * 60 + n, 0);
+    }
+    function nameOf(row) { return row.name && String(row.name).trim() ? row.name : "Ukendt løber"; }
+    function hasResults(y) {
+      const d = DATA[y];
+      return d && d.state === "final" &&
+        (d.categories || []).some(c => (c.rows || []).length > 0);
+    }
+
+    // ---- Tilstand -------------------------------------------------------
+    const state = {
+      year: years.find(hasResults) || years[0], // nyeste år med resultater, ellers nyeste
+      cat: 0,
+      q: "",
+      sortKey: "rank",
+      sortDir: 1
+    };
+
+    // ---- Årfaner --------------------------------------------------------
+    function renderYearTabs() {
+      if (years.length < 2) { yearTabs.innerHTML = ""; return; }
+      yearTabs.innerHTML =
+        '<div class="seg-group">' +
+        years.map(y =>
+          '<button class="seg" role="tab" data-year="' + y + '" ' +
+          'aria-selected="' + (y === state.year) + '">' + esc(y) +
+          (hasResults(y) ? "" : ' <span aria-hidden="true">·</span>') +
+          '</button>'
+        ).join("") +
+        '</div>';
+      yearTabs.querySelectorAll("[data-year]").forEach(b =>
+        b.addEventListener("click", () => {
+          if (state.year === b.dataset.year) return;
+          state.year = b.dataset.year;
+          state.cat = 0; state.q = ""; state.sortKey = "rank"; state.sortDir = 1;
+          render();
+        })
+      );
+    }
+
+    // ---- "Kommer efter løbet"-kort -------------------------------------
+    function upcomingView(d) {
+      const archive = years.filter(hasResults)[0];
+      const archiveBtn = archive
+        ? '<button id="goArchive" class="btn btn-secondary">Se resultater fra ' + esc(archive) + '</button>'
+        : '';
+      return '' +
+        '<div class="card p-8 md:p-12 text-center max-w-[680px] mx-auto">' +
+          '<span class="inline-flex w-16 h-16 rounded-full bg-Eg-100 items-center justify-center mb-6" aria-hidden="true">' +
+            '<svg class="w-8 h-8" fill="none" stroke="#2d6a34" stroke-width="2" viewBox="0 0 24 24">' +
+              '<circle cx="12" cy="13" r="8" /><path stroke-linecap="round" d="M12 9v4l2.5 2.5M9 2h6" />' +
+            '</svg>' +
+          '</span>' +
+          '<p class="eyebrow text-Eg-600 mb-3">Endnu ikke afholdt</p>' +
+          '<h2 class="text-2xl md:text-3xl font-bold text-Eg-900 mb-4">Resultaterne kommer efter løbet</h2>' +
+          '<p class="text-Grus-700 text-lg max-w-[44ch] mx-auto mb-2">Tider og placeringer offentliggøres her, så snart løbet er afviklet <strong class="text-Eg-900">' + esc(d.dateLabel || "") + '</strong>.</p>' +
+          '<p class="text-Grus-600 mb-8">Kig forbi igen om aftenen — og husk, at dit startnummer også er dit lod i præmielodtrækningen.</p>' +
+          '<div class="flex flex-wrap justify-center gap-4">' +
+            archiveBtn +
+            '<a href="index.html#tilmelding" class="btn btn-outline">Sådan tilmelder du dig</a>' +
+          '</div>' +
+        '</div>';
+    }
+
+    // ---- Podie (top 3) --------------------------------------------------
+    function podiumCard(row, place) {
+      const meta = {
+        1: { medal: "🥇", label: "1. plads", cls: "bg-gradient-to-br from-Eg-600 to-Eg-800 text-white", sub: "text-Eg-100", time: "text-white", order: "order-1 sm:order-2 sm:-translate-y-2" },
+        2: { medal: "🥈", label: "2. plads", cls: "bg-white border border-Grus-200 text-Grus-900", sub: "text-Grus-500", time: "text-Eg-800", order: "order-2 sm:order-1" },
+        3: { medal: "🥉", label: "3. plads", cls: "bg-white border border-Grus-200 text-Grus-900", sub: "text-Grus-500", time: "text-Eg-800", order: "order-3 sm:order-3" }
+      }[place];
+      return '' +
+        '<div class="rounded-2xl p-5 shadow-card flex flex-col items-center text-center ' + meta.cls + ' ' + meta.order + '">' +
+          '<div class="text-3xl leading-none mb-1" aria-hidden="true">' + meta.medal + '</div>' +
+          '<p class="eyebrow ' + meta.sub + ' mb-1">' + meta.label + '</p>' +
+          '<p class="font-display font-bold text-lg leading-tight">' + esc(nameOf(row)) + '</p>' +
+          (row.klasse ? '<p class="text-xs ' + meta.sub + ' mt-0.5 font-mono">' + esc(row.klasse) + '</p>' : '') +
+          '<p class="font-mono tabular-nums text-2xl font-bold mt-2 ' + meta.time + '">' + esc(row.time) + '</p>' +
+          '<p class="text-xs ' + meta.sub + ' mt-1 font-mono">Startnr. ' + esc(row.bib) + '</p>' +
+        '</div>';
+    }
+
+    // ---- Resultatvisning for ét år -------------------------------------
+    function resultsView(d) {
+      const cats = d.categories || [];
+      if (state.cat >= cats.length) state.cat = 0;
+      const cat = cats[state.cat] || { rows: [] };
+      const allRows = (cat.rows || []).slice();
+      const ranked = allRows.slice().sort((a, b) => (a.rank ?? 1e9) - (b.rank ?? 1e9));
+      const fastest = ranked.length ? ranked.reduce((m, r) => secondsOf(r) < secondsOf(m) ? r : m, ranked[0]) : null;
+
+      // Kategorifaner (kun hvis mere end én med indhold)
+      const realCats = cats.filter(c => (c.rows || []).length > 0);
+      const catTabs = realCats.length > 1
+        ? '<div class="seg-group mb-5" role="tablist" aria-label="Vælg løb">' +
+            cats.map((c, i) =>
+              (c.rows || []).length
+                ? '<button class="seg" role="tab" data-cat="' + i + '" aria-selected="' + (i === state.cat) + '">' +
+                    esc(c.label) + ' <span class="opacity-60">(' + c.rows.length + ')</span></button>'
+                : ''
+            ).join("") +
+          '</div>'
+        : '';
+
+      const podium = ranked.length >= 3
+        ? '<div class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-end mb-8">' +
+            podiumCard(ranked[1], 2) + podiumCard(ranked[0], 1) + podiumCard(ranked[2], 3) +
+          '</div>'
+        : '';
+
+      const stats =
+        '<div class="flex flex-wrap gap-3 mb-6">' +
+          statChip(allRows.length, "i mål") +
+          (fastest ? statChip(fastest.time, "hurtigste tid") : "") +
+          statChip(esc(cat.label), "") +
+        '</div>';
+
+      const note = d.note
+        ? '<p class="text-sm text-Grus-500 mb-6 flex items-start gap-2"><span aria-hidden="true">ℹ️</span><span>' + esc(d.note) + '</span></p>'
+        : '';
+
+      const search =
+        '<div class="relative mb-4">' +
+          '<svg class="w-5 h-5 absolute left-4 top-1/2 -translate-y-1/2 text-Grus-400 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="m21 21-4.3-4.3"/></svg>' +
+          '<input id="searchInput" type="search" inputmode="search" autocomplete="off" ' +
+            'placeholder="Søg på navn eller startnummer…" ' +
+            'value="' + esc(state.q) + '" ' +
+            'class="w-full pl-12 pr-4 py-3 rounded-full bg-white border border-Grus-200 text-Grus-900 ' +
+            'placeholder:text-Grus-400 shadow-card focus:border-Eg-500 focus:outline-none" ' +
+            'aria-label="Søg i resultater" />' +
+        '</div>';
+
+      return '' +
+        '<div class="text-center mb-6">' +
+          '<p class="eyebrow text-Eg-600 mb-2">Resultater · ' + esc(d.year) + '</p>' +
+          '<p class="text-Grus-500">' + esc(d.dateLabel || "") + '</p>' +
+        '</div>' +
+        podium +
+        '<div class="card p-5 sm:p-7">' +
+          catTabs +
+          stats +
+          note +
+          search +
+          '<div id="countLine" class="text-sm text-Grus-500 mb-3 font-mono"></div>' +
+          '<div class="overflow-x-auto -mx-5 sm:mx-0 px-5 sm:px-0">' +
+            '<table class="w-full text-left border-collapse min-w-[340px]">' +
+              '<thead>' +
+                '<tr class="bg-Eg-50">' +
+                  th("rank", "Plads", "left") +
+                  '<th class="hidden sm:table-cell px-5 py-3">' + sortBtn("bib", "Startnr.") + '</th>' +
+                  th("name", "Navn", "left") +
+                  th("time", "Tid", "right") +
+                '</tr>' +
+              '</thead>' +
+              '<tbody id="resultBody"></tbody>' +
+            '</table>' +
+          '</div>' +
+        '</div>' +
+        '<p class="text-center text-Grus-400 text-sm mt-6">Stort tillykke til alle, der løb med — vi ses til næste år! 🌳</p>';
+    }
+
+    function statChip(value, label) {
+      return '<div class="bg-Eg-50 rounded-xl px-4 py-2 border border-Eg-100">' +
+        '<span class="font-display font-bold text-Eg-800 text-lg tabular-nums">' + value + '</span>' +
+        (label ? ' <span class="text-Grus-500 text-sm">' + label + '</span>' : '') +
+        '</div>';
+    }
+    function th(key, label, align) {
+      return '<th class="px-3 sm:px-5 py-3 text-' + align + '">' + sortBtn(key, label) + '</th>';
+    }
+    function sortBtn(key, label) {
+      const sortAttr = state.sortKey === key ? (state.sortDir === 1 ? "ascending" : "descending") : "none";
+      return '<button class="th-sort" data-sort="' + key + '" aria-sort="' + sortAttr + '">' +
+        esc(label) +
+        '<svg class="caret w-3 h-3" viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M6 2l4 6H2z"/></svg>' +
+        '</button>';
+    }
+
+    // ---- Rækker (filtreret + sorteret) ---------------------------------
+    function rankBadge(rank) {
+      const medal = { 1: "🥇", 2: "🥈", 3: "🥉" }[rank];
+      if (medal) return '<span class="inline-flex items-center gap-1"><span aria-hidden="true">' + medal + '</span><span>' + esc(rank) + '</span></span>';
+      return '<span>' + (rank == null ? "–" : esc(rank)) + '</span>';
+    }
+    function matches(row, q) {
+      if (!q) return true;
+      const fq = fold(q.trim());
+      if (!fq) return true;
+      if (fold(nameOf(row)).includes(fq)) return true;
+      if (String(row.bib).includes(q.trim())) return true;
+      if (row.klasse && fold(row.klasse).includes(fq)) return true;
+      return false;
+    }
+    function renderBody() {
+      const d = DATA[state.year];
+      const cat = (d.categories || [])[state.cat] || { rows: [] };
+      let rows = (cat.rows || []).filter(r => matches(r, state.q));
+      const dir = state.sortDir;
+      rows.sort((a, b) => {
+        let r = 0;
+        if (state.sortKey === "rank") r = (a.rank ?? 1e9) - (b.rank ?? 1e9);
+        else if (state.sortKey === "time") r = secondsOf(a) - secondsOf(b);
+        else if (state.sortKey === "bib") r = (a.bib ?? 1e9) - (b.bib ?? 1e9);
+        else if (state.sortKey === "name") r = fold(nameOf(a)).localeCompare(fold(nameOf(b)), "da");
+        return r * dir;
+      });
+
+      const body = document.getElementById("resultBody");
+      const countLine = document.getElementById("countLine");
+      const total = (cat.rows || []).length;
+      if (countLine) {
+        countLine.textContent = state.q
+          ? "Viser " + rows.length + " af " + total + " deltagere"
+          : total + " deltagere";
+      }
+
+      if (!rows.length) {
+        body.innerHTML = '<tr><td colspan="4" class="px-5 py-10 text-center text-Grus-500">' +
+          'Ingen deltagere matcher “' + esc(state.q) + '”. <button id="clearSearch" class="text-Soe-700 underline font-semibold">Ryd søgning</button>' +
+          '</td></tr>';
+        const cs = document.getElementById("clearSearch");
+        if (cs) cs.addEventListener("click", () => { state.q = ""; const si = document.getElementById("searchInput"); if (si) si.value = ""; renderBody(); });
+        return;
+      }
+
+      body.innerHTML = rows.map(r =>
+        '<tr class="border-t border-Grus-200 row-hover transition-colors">' +
+          '<td class="px-3 sm:px-5 py-3 font-mono tabular-nums text-Grus-500 whitespace-nowrap">' + rankBadge(r.rank) + '</td>' +
+          '<td class="hidden sm:table-cell px-5 py-3 font-mono tabular-nums text-Grus-400">' + esc(r.bib) + '</td>' +
+          '<td class="px-3 sm:px-5 py-3">' +
+            '<span class="font-semibold text-Grus-900">' + esc(nameOf(r)) + '</span>' +
+            (r.klasse ? ' <span class="badge">' + esc(r.klasse) + '</span>' : '') +
+            '<span class="sm:hidden block text-xs text-Grus-400 font-mono mt-0.5">Startnr. ' + esc(r.bib) + '</span>' +
+          '</td>' +
+          '<td class="px-3 sm:px-5 py-3 text-right font-mono tabular-nums font-bold text-Eg-800 whitespace-nowrap">' + esc(r.time) + '</td>' +
+        '</tr>'
+      ).join("");
+    }
+
+    // ---- Hovedrender ----------------------------------------------------
+    function render() {
+      renderYearTabs();
+      const d = DATA[state.year];
+      const isUpcoming = !hasResults(state.year);
+
+      if (isUpcoming) {
+        root.innerHTML = upcomingView(d);
+        const go = document.getElementById("goArchive");
+        if (go) go.addEventListener("click", () => {
+          state.year = years.filter(hasResults)[0];
+          state.cat = 0; state.q = ""; state.sortKey = "rank"; state.sortDir = 1;
+          render();
+          root.scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+        return;
+      }
+
+      root.innerHTML = resultsView(d);
+
+      // Kategorifaner
+      root.querySelectorAll("[data-cat]").forEach(b =>
+        b.addEventListener("click", () => {
+          state.cat = Number(b.dataset.cat);
+          state.q = ""; state.sortKey = "rank"; state.sortDir = 1;
+          render();
+        })
+      );
+      // Sortering
+      root.querySelectorAll("[data-sort]").forEach(b =>
+        b.addEventListener("click", () => {
+          const key = b.dataset.sort;
+          if (state.sortKey === key) state.sortDir *= -1;
+          else { state.sortKey = key; state.sortDir = (key === "name" || key === "bib") ? 1 : 1; }
+          // opdatér kun overskrifter + krop uden at miste søgefeltets fokus
+          root.querySelectorAll("[data-sort]").forEach(btn => {
+            btn.setAttribute("aria-sort",
+              btn.dataset.sort === state.sortKey ? (state.sortDir === 1 ? "ascending" : "descending") : "none");
+          });
+          renderBody();
+        })
+      );
+      // Søgning (live)
+      const si = document.getElementById("searchInput");
+      if (si) {
+        si.addEventListener("input", () => { state.q = si.value; renderBody(); });
+      }
+
+      renderBody();
+    }
+
+    render();
+  })();
   </script>
 </body>
 </html>
